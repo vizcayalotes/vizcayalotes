@@ -624,7 +624,7 @@ body.ger input:not([type=search]):not([type=checkbox]):not([type=radio]):not(#rp
 .tag.ok{background:var(--ok-soft);color:var(--ok)}
 .rcmail{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 16px 14px;padding:12px 14px;border-radius:12px;background:var(--ok-soft);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
 .rcmail>div{display:flex;flex-direction:column;margin-right:auto;font-size:13px}.rcmail>div span{color:var(--muted)}
-</style>
+@media screen{.tbl{max-height:calc(100vh - 90px);overflow:auto}.tbl>table>thead th{position:sticky;top:0;z-index:2;box-shadow:inset 0 -1px 0 var(--line)}}</style>
 </head>
 <body>
 
@@ -2792,12 +2792,29 @@ function tContactos(){const tb=document.getElementById("tCont");if(!tb)return;co
 
 // ---------- asignar clientes a vendedores ----------
 let ASE_OK=false;
-function syncVendAse(){if(!ASE_OK||!canEdit()||typeof USERS==="undefined")return;USERS.filter(u=>u.rol==="vendedor").forEach(u=>ensureAsesor(u.asesor||u.nombre||u.correo,u.correo,u.nombre))}
+function syncVendAse(){if(!ASE_OK||!canEdit()||typeof USERS==="undefined")return;try{aseDedupe()}catch(e){console.warn(e)}USERS.filter(u=>u.rol==="vendedor").forEach(u=>{const n=u.asesor||u.nombre||u.correo;ensureAsesor(n,u.correo,u.nombre);
+  if(ROLE==="admin"&&FB&&FB.fs){const ex=aseFind(n,u.correo);if(ex&&normA(ex[1].nombre)!==normA(u.asesor)){u.asesor=ex[1].nombre;FB.fs.doc("usuarios/"+u.uid).set({nombre:u.nombre||"",correo:u.correo||"",rol:u.rol,asesor:ex[1].nombre}).catch(()=>{})}}})}
+const aseWords=x=>normA(x).normalize("NFD").replace(/[̀-ͯ]/g,"").split(/\s+/).filter(Boolean);
+function aseSame(a,n,correo){const x=aseWords(a&&a.nombre),y=aseWords(n);if(correo&&a&&a.correo&&normA(a.correo)===normA(correo))return true;if(!x.length||!y.length)return false;
+  const [c,l]=x.length<=y.length?[x,y]:[y,x];if(c.join(" ")===l.join(" "))return true;return c.length>=2&&c.every((w,k)=>l[k]===w)}
+function aseFind(n,correo){return Object.entries(DB.asesores||{}).find(([,a])=>normA(a.nombre)===normA(n))||Object.entries(DB.asesores||{}).find(([,a])=>aseSame(a,n,correo))}
 function ensureAsesor(n,correo,nom){n=String(n||"").trim();if(!n||!canEdit())return;DB.asesores=DB.asesores||{};
-  const ex=Object.entries(DB.asesores).find(([,a])=>normA(a.nombre)===normA(n));
+  const ex=aseFind(n,correo);
   if(ex){if(correo&&!ex[1].correo){ex[1].correo=correo;save({ase:[ex[0]]})}return}
-  if(MODE==="firebase"&&!ASE_OK)return;const id="a"+Date.now()+Math.floor(Math.random()*99);
-  DB.asesores[id]={nombre:n,correo:correo||"",activo:true};save({ase:[id]})}
+  if(MODE==="firebase"&&!ASE_OK)return;const id="a_"+aseWords(n).join("-").replace(/[^a-z0-9-]/g,"").slice(0,60);
+  if(DB.asesores[id])return;DB.asesores[id]={nombre:n,correo:correo||"",activo:true};save({ase:[id]})}
+// junta asesores repetidos (mismo nombre, mismo correo o nombre corto contenido en el largo)
+function aseDedupe(){if(ROLE!=="admin"||!DB.asesores)return;const V=DB.ventas||{};
+  const cnt=n=>Object.values(V).filter(v=>v&&normA(v.asesor)===normA(n)).length;
+  const E=Object.entries(DB.asesores).sort((p,q)=>(cnt(q[1].nombre)-cnt(p[1].nombre))||(aseWords(q[1].nombre).length-aseWords(p[1].nombre).length)||((q[1].tel?1:0)-(p[1].tel?1:0))||p[0].localeCompare(q[0]));
+  const keep=[],gone=[],ch=new Set(),vids=[];
+  for(const [id,a] of E){const k=keep.find(([,b])=>aseSame(b,a.nombre,a.correo));
+    if(!k){keep.push([id,a]);continue}
+    const b=k[1];for(const f of ["correo","tel","cc"])if(a[f]&&!b[f]){b[f]=a[f];ch.add(k[0])}
+    if(normA(a.nombre)!==normA(b.nombre)){for(const [vid,v] of Object.entries(V))if(v&&normA(v.asesor)===normA(a.nombre)){v.asesor=b.nombre;vids.push(vid)}
+      if(typeof USERS!=="undefined"&&FB&&FB.fs)USERS.filter(u=>u.rol==="vendedor"&&normA(u.asesor)===normA(a.nombre)).forEach(u=>{u.asesor=b.nombre;FB.fs.doc("usuarios/"+u.uid).set({nombre:u.nombre||"",correo:u.correo||"",rol:u.rol,asesor:b.nombre}).catch(()=>{})})}
+    delete DB.asesores[id];gone.push(id)}
+  if(!gone.length)return;save({ase:[...gone,...ch],...(vids.length?{v:vids}:{})});console.info("Asesores repetidos unidos:",gone)}
 function tAsig(){const box=document.getElementById("asgBody");if(!box)return;const V=vendList(),sel=document.getElementById("asgV");
   const cur=S.asgV&&V.includes(S.asgV)?S.asgV:(V[0]||"");S.asgV=cur;
   sel.innerHTML=V.length?V.map(n=>`<option value="${esc(n)}"${n===cur?" selected":""}>${esc(n)}</option>`).join(""):`<option value="">Todavía no hay vendedores</option>`;
