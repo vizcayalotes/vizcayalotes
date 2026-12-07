@@ -658,10 +658,14 @@ body.ger input:not([type=search]):not([type=checkbox]):not([type=radio]):not(#rp
       <div class="gdiv"></div>
       <p class="gnote">¿No tienes una cuenta? <button type="button" class="lnk2" id="gToSign" style="padding:0">Crear cuenta</button></p>
       <button type="button" class="lnk2" id="gForgot2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16" style="vertical-align:-3px;margin-right:4px"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Recuperar contraseña</button>
+      <button type="button" class="lnk2" id="gToChg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16" style="vertical-align:-3px;margin-right:4px"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Cambiar contraseña</button>
     </form>
     <form id="gSign" novalidate hidden>
       <div><h2>Crear cuenta</h2><p>Después de crearla, un administrador la aprueba y te da acceso.</p></div>
-      <label class="fi"><span class="sr">Nombre completo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg><input type="text" id="sNom" autocomplete="name" placeholder="Nombre completo" required></label>
+      <label class="fi"><span class="sr">Nombres</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg><input type="text" id="sNom" autocomplete="given-name" placeholder="Nombres" required></label>
+      <label class="fi"><span class="sr">Apellidos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg><input type="text" id="sApe" autocomplete="family-name" placeholder="Apellidos" required></label>
+      <label class="fi"><span class="sr">Cédula</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2.2"/><path d="M14 10h4M14 14h4"/></svg><input type="text" id="sCC" inputmode="numeric" placeholder="Número de cédula" required></label>
+      <label class="fi"><span class="sr">Celular</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><input type="tel" id="sTel" style="width:100%" autocomplete="tel" inputmode="tel" placeholder="Número de celular" required></label>
       <label class="fi"><span class="sr">Correo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg><input type="email" id="sMail" autocomplete="username" inputmode="email" placeholder="Correo" required></label>
       <label class="fi"><span class="sr">Contraseña</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input type="password" id="sPass" autocomplete="new-password" placeholder="Contraseña (mínimo 8 caracteres)" minlength="8" required></label>
       <label class="fi"><span class="sr">Confirmar contraseña</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="m9.5 15.5 1.8 1.8 3.2-3.3"/></svg><input type="password" id="sPass2" autocomplete="new-password" placeholder="Repite la contraseña" required></label>
@@ -669,6 +673,16 @@ body.ger input:not([type=search]):not([type=checkbox]):not([type=radio]):not(#rp
       <div class="msg" id="sMsg" role="alert"></div>
       <div class="gdiv"></div>
       <p class="gnote">¿Ya tienes cuenta? <button type="button" class="lnk2" id="gToLogin" style="padding:0">Iniciar sesión</button></p>
+    </form>
+    <form id="gChg" novalidate hidden>
+      <div><h2>Cambiar contraseña</h2><p>Escribe tu correo y la contraseña que usabas antes (la de siempre o una temporal que te llegó por correo). Luego escribe la nueva.</p></div>
+      <label class="fi"><span class="sr">Correo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg><input type="email" id="gCEmail" autocomplete="username" inputmode="email" placeholder="Correo" required></label>
+      <label class="fi"><span class="sr">Contraseña actual</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input type="password" id="gCOld" autocomplete="current-password" placeholder="Contraseña de antes" required></label>
+      <label class="fi"><span class="sr">Nueva contraseña</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input type="password" id="gCNew" autocomplete="new-password" placeholder="Nueva contraseña (mínimo 8)" required></label>
+      <label class="fi"><span class="sr">Repite la nueva</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input type="password" id="gCNew2" autocomplete="new-password" placeholder="Repite la nueva contraseña" required></label>
+      <button class="btn big" type="submit" id="gCBtn">Cambiar y entrar</button>
+      <button type="button" class="lnk2" id="gCBack">Volver a iniciar sesión</button>
+      <div class="msg" id="gCMsg" role="alert"></div>
     </form>
     <form id="gReset" novalidate hidden>
       <div><h2>Recuperar contraseña</h2><p>Escribe el correo con el que entras. Te enviaremos a ese correo un enlace para que crees una contraseña nueva.</p></div>
@@ -945,11 +959,14 @@ body.ger input:not([type=search]):not([type=checkbox]):not([type=radio]):not(#rp
               <div class="btns" style="align-items:flex-end">
                 <label class="fl" style="max-width:220px">Subir o bajar a los lotes de la lista (%)<input type="number" id="prPct" step="0.5" placeholder="Ej.: 5 o -3"></label>
                 <button type="button" class="btn ghost" id="prApply">Aplicar a la lista</button>
+                <label class="fl" style="max-width:220px">Descuento a los lotes de la lista ($ o %)<input type="text" id="prDsc" placeholder="Ej.: 5000000 o 10%"></label>
+                <button type="button" class="btn ghost" id="prDscApply">Aplicar descuento</button>
+                <button type="button" class="btn ghost" id="prDscOff">Quitar descuentos</button>
                 <span class="note" style="padding:0" id="prNote">Cambia el valor de lista; los lotes ya vendidos conservan su precio de venta.</span>
               </div>
             </div>
             <div class="tbl" style="max-height:460px;overflow:auto"><table>
-              <thead><tr><th>Lote</th><th>Mz</th><th>Estado</th><th class="r">Área m²</th><th class="r">Valor de lista</th><th class="r">Valor m² (editable)</th></tr></thead>
+              <thead><tr><th>Lote</th><th>Mz</th><th>Estado</th><th class="r">Área m²</th><th class="r">Valor de lista</th><th class="r">Valor m² (editable)</th><th class="r">Descuento ($ o %)</th><th class="r">Precio con descuento</th></tr></thead>
               <tbody id="tPr"></tbody>
             </table></div>
           </div>
@@ -2111,7 +2128,7 @@ function rebuild(){
     let atraso=0;
     if(v&&vendido){const causado=(v.cuotas||[]).filter(c=>c.f&&new Date(c.f+"T00:00")<=HOY).reduce((s,c)=>s+(+c.v||0),0);atraso=Math.max(0,Math.min(causado,precio)-pagado)}
     const cliente=v?(v.cliente||""):(L.cliente||"");
-    const l={id:n,n,area,mz:L.mz||mz,L,v,estado,vendido,precio,valor:+L.valor||precio,pagado,abonado:pagado,
+    const l={id:n,n,area,mz:L.mz||mz,L,v,estado,vendido,precio,valor:+L.valor||precio,desc:vendido?0:descAmt(L.desc,+L.valor||precio),pagado,abonado:pagado,
       saldo:vendido?Math.max(0,precio-pagado):0,atraso,cliente,pct:precio?Math.min(1,pagado/precio):0};
     l.com=comision(l);
     l.plan=v&&vendido?planInfo(v,precio,pagado):(vendido&&(estado==="pagado"||estado==="escriturado")?{status:"Pagado completo",cls:"ok",paidN:0,totN:0,late:0}:null);
@@ -2230,7 +2247,7 @@ function card(){
   if(!l){el.innerHTML=`<div class="empty"><p>Selecciona un lote en el plano o en la tabla.</p></div>`;return}
   const L=l.L,es=L.escritura;
   let h=`<div class="ch"><div><h3>Lote ${esc(l.n)}</h3><p>Manzana ${esc(l.mz)} · ${esc(CFG().marca||"Vizcaya Lake House")}</p></div><span class="pill ${l.estado}">${ESTN[l.estado]}</span></div>
-   <dl class="rows"><dt>Área</dt><dd>${m2f(l.area)} m²</dd>${l.vendido&&!verPlata(l)?"":`<dt>Valor m²</dt><dd>${fmt(l.precio/l.area)}</dd>`}${l.vendido&&!verPlata(l)?`<dt>Estado</dt><dd class="t">${ESTN[l.estado]}</dd>`:`<dt>${l.vendido?"Precio de venta":"Valor de lista"}</dt><dd class="big">${fmt(l.precio)}</dd>
+   <dl class="rows"><dt>Área</dt><dd>${m2f(l.area)} m²</dd>${l.vendido&&!verPlata(l)?"":`<dt>Valor m²</dt><dd>${fmt(l.precio/l.area)}</dd>`}${l.vendido&&!verPlata(l)?`<dt>Estado</dt><dd class="t">${ESTN[l.estado]}</dd>`:(!l.vendido&&l.desc?`<dt>Valor de lista</dt><dd><s>${fmt(l.precio)}</s></dd><dt>Descuento</dt><dd style="color:#b45309;font-weight:600">− ${fmt(l.desc)}${l.L&&l.L.desc&&l.L.desc.t==="%"?` (${descTxt(l.L.desc)})`:""}</dd><dt>Precio con descuento</dt><dd class="big">${fmt(l.precio-l.desc)}</dd>`:`<dt>${l.vendido?"Precio de venta":"Valor de lista"}</dt><dd class="big">${fmt(l.precio)}</dd>`)+`
    ${l.vendido&&l.valor!==l.precio?`<dt>Valor de lista</dt><dd>${fmt(l.valor)}</dd>`:""}`}<dt>Folio de matrícula</dt><dd>${esc(L.folio)||"—"}</dd></dl>`;
   if(es&&ROLE!=="consulta")h+=`<div class="sect"><h4>Escritura</h4><dl class="rows" style="padding:0"><dt>No. escritura</dt><dd>${esc(es.no)||"—"}</dd>${es.cliente?`<dt>A nombre de</dt><dd class="t">${esc(title(es.cliente))}</dd>`:""}${es.fecha?`<dt>Fecha</dt><dd>${esc(es.fecha)}</dd>`:""}<dt>Matrícula en el PDF</dt><dd>${esc(es.matricula)||"—"}</dd><dt>Cruce con PDF</dt><dd class="t">${esc(es.cruce)||"—"}</dd></dl></div>`;
   if(l.estado==="disponible"&&ROLE!=="vendedor"){const W=waList();
@@ -2264,7 +2281,7 @@ function card(){
        <label>C.C.<input type="text" id="vCC"></label><label>Celular<input type="text" id="vT"></label>
        <label class="full">Asesor(a)<input type="text" id="vA" list="asesList" placeholder="Quién hizo la venta"${vsep?` value="${esc(USER&&USER.asesor||"")}" readonly`:""}></label>
        ${disp?`<label>Tipo<select id="vTipo"><option value="separado">Separación</option><option value="vendido">Venta</option></select></label>`:""}
-       <label>Precio de venta<input type="number" id="vP" min="0" step="1000" value="${l.precio}"></label>
+       <label>Precio de venta<input type="number" id="vP" min="0" step="1000" value="${disp?l.precio-(l.desc||0):l.precio}"></label>
        <label${disp?"":" class=\"full\""}>${disp?"Valor de la separación":"Pagado hasta hoy"}<input type="number" id="vS" min="0" step="1000" value="${disp?2000000:l.pagado}"></label>
        ${disp?`<p class="full note" style="padding:0" id="vCom"></p>`:""}
        <button class="btn full" type="submit">Guardar</button><div class="msg full" id="vMsg"></div></form></div>`;
@@ -2743,20 +2760,20 @@ function buildFilters(){
 }
 
 // ---------- vista pública (usuario sin contraseña y rol consulta): solo plano y estados generales ----------
-function pubLotes(e,p,a,f){const L={},M={d:"disponible",s:"separado",v:"vendido"};RAW.forEach(([n,area,mz])=>{const st=M[(e||{})[n]]||"disponible";L[n]={mz,area:+((a||{})[n])>0?+a[n]:area,estado:st,valor:st==="disponible"?(+(p||{})[n]||+((LOTES0[n]||{}).valor)||0):0,folio:(f&&f[n]!==undefined)?f[n]:((LOTES0[n]||{}).folio||"")}});return L}
+function pubLotes(e,p,a,f,x){const L={},M={d:"disponible",s:"separado",v:"vendido"};RAW.forEach(([n,area,mz])=>{const st=M[(e||{})[n]]||"disponible";L[n]={mz,area:+((a||{})[n])>0?+a[n]:area,estado:st,valor:st==="disponible"?(+(p||{})[n]||+((LOTES0[n]||{}).valor)||0):0,folio:(f&&f[n]!==undefined)?f[n]:((LOTES0[n]||{}).folio||""),...(st==="disponible"&&x&&x[n]?{desc:x[n]}:{})}});return L}
 function publicMode(fs){
   DB.ventas={};DB.lotes=pubLotes({});DB.presupuestos=[];DB.asesores={};
   applyRole();gate(null);CLOUD=null;SYNC={state:"live",at:null,err:""};stamp();refresh();
-  fs.doc("publico/mapa").onSnapshot(d=>{const x=d.exists?d.data():{};LASTMAPA=x;DB.lotes=pubLotes(x.e,x.p,x.a,x.f);DB.ventas={};SYNC={state:"ok",at:null,err:""};refresh();stamp()},
+  fs.doc("publico/mapa").onSnapshot(d=>{const x=d.exists?d.data():{};LASTMAPA=x;DB.lotes=pubLotes(x.e,x.p,x.a,x.f,x.x);DB.ventas={};SYNC={state:"ok",at:null,err:""};refresh();stamp()},
     e=>{SYNC={state:"err",at:null,err:"No se pudo leer el plano en la nube."};stamp()});
 }
 function enterVisitor(){if(!FB)return;VISIT=true;MODE="firebase";ROLE="consulta";USER={uid:"",email:"",nombre:"Cliente",asesor:""};publicMode(FB.fs)}
 function pubSync(){
   if(MODE!=="firebase"||!CLOUD||!LOTES_OK||!canEdit())return;
-  const e={},p={},a={},f={};RAW.forEach(([n,ar])=>{const L=DB.lotes[n]||{},st=L.estado;e[n]=st==="separado"?"s":(st&&st!=="disponible"?"v":"d");if(e[n]==="d"&&+L.valor>0)p[n]=Math.round(+L.valor);
+  const e={},p={},a={},f={},x={};RAW.forEach(([n,ar])=>{const L=DB.lotes[n]||{},st=L.estado;e[n]=st==="separado"?"s":(st&&st!=="disponible"?"v":"d");if(e[n]==="d"&&+L.valor>0)p[n]=Math.round(+L.valor);if(e[n]==="d"&&L.desc&&+L.desc.v>0)x[n]={t:L.desc.t,v:+L.desc.v};
     if(+L.area>0&&Math.abs(+L.area-ar)>.001)a[n]=+L.area;const f0=(LOTES0[n]||{}).folio||"";if(L.folio!==undefined&&String(L.folio||"")!==f0)f[n]=String(L.folio||"")});
-  const j=JSON.stringify([e,p,a,f]);if(j===PUBLAST)return;PUBLAST=j;
-  CLOUD.doc("publico/mapa").set({e,p,a,f}).catch(()=>{PUBLAST=""});
+  const j=JSON.stringify([e,p,a,f,x]);if(j===PUBLAST)return;PUBLAST=j;
+  CLOUD.doc("publico/mapa").set({e,p,a,f,x}).catch(()=>{PUBLAST=""});
 }
 
 // ---------- WhatsApp de asesoras y separaciones de vendedores ----------
@@ -2792,7 +2809,7 @@ function tContactos(){const tb=document.getElementById("tCont");if(!tb)return;co
 
 // ---------- asignar clientes a vendedores ----------
 let ASE_OK=false;
-function syncVendAse(){if(!ASE_OK||!canEdit()||typeof USERS==="undefined")return;try{aseDedupe()}catch(e){console.warn(e)}USERS.filter(u=>u.rol==="vendedor").forEach(u=>{const n=u.asesor||u.nombre||u.correo;ensureAsesor(n,u.correo,u.nombre);
+function syncVendAse(){if(!ASE_OK||!canEdit()||typeof USERS==="undefined")return;try{aseDedupe()}catch(e){console.warn(e)}USERS.filter(u=>u.rol==="vendedor").forEach(u=>{const n=u.asesor||u.nombre||"";if(!n||/@/.test(n))return;ensureAsesor(n,u.correo,u.nombre);
   if(ROLE==="admin"&&FB&&FB.fs){const ex=aseFind(n,u.correo);if(ex&&normA(ex[1].nombre)!==normA(u.asesor)){u.asesor=ex[1].nombre;FB.fs.doc("usuarios/"+u.uid).set({nombre:u.nombre||"",correo:u.correo||"",rol:u.rol,asesor:ex[1].nombre}).catch(()=>{})}}})}
 const aseWords=x=>normA(x).normalize("NFD").replace(/[̀-ͯ]/g,"").split(/\s+/).filter(Boolean);
 function aseSame(a,n,correo){const x=aseWords(a&&a.nombre),y=aseWords(n);if(correo&&a&&a.correo&&normA(a.correo)===normA(correo))return true;if(!x.length||!y.length)return false;
@@ -3067,7 +3084,7 @@ function drawGrid(){
 function applyProject(p){const ok=p&&Array.isArray(p.lotes)&&p.lotes.length;const key=ok?String(p.v||1):"0";if(applyProject.k===key)return;applyProject.k=key;
   PROY=ok?p:null;RAW=PROY?PROY.lotes.map(x=>[String(x.n),+x.a||0,String(x.m)]):RAW_VZ;DB.proyecto=PROY;
   try{drawMap();fillMzSelects();buildFilters()}catch(e){console.error(e)}
-  if(VISIT||ROLE==="consulta")DB.lotes=pubLotes(LASTMAPA.e,LASTMAPA.p);
+  if(VISIT||ROLE==="consulta")DB.lotes=pubLotes(LASTMAPA.e,LASTMAPA.p,undefined,undefined,LASTMAPA.x);
   if(!byId[S.sel]&&RAW[0])S.sel=RAW[0][0];
   try{refresh()}catch(e){console.error(e)}
   const pi=document.getElementById("pyInfo");if(pi)pi.textContent=PROY?`Proyecto: ${PROY.nombre||"propio"} · ${RAW.length} lotes`:"Proyecto Vizcaya · plano original";
@@ -3522,10 +3539,10 @@ function authErr(e){
   return"No se pudo completar: "+(e&&e.message||c||"error desconocido");
 }
 function gate(state,info){
-  const g=document.getElementById("gate"),L=document.getElementById("gLogin"),R=document.getElementById("gReset"),SG=document.getElementById("gSign"),st=document.getElementById("gState");
+  const g=document.getElementById("gate"),L=document.getElementById("gLogin"),R=document.getElementById("gReset"),SG=document.getElementById("gSign"),CH=document.getElementById("gChg"),st=document.getElementById("gState");
   if(!state){g.hidden=true;document.body.classList.remove("locked");return}
   document.body.classList.add("locked");g.hidden=false;
-  L.hidden=state!=="login";R.hidden=state!=="reset";SG.hidden=state!=="signup";st.hidden=["login","reset","signup"].includes(state);
+  L.hidden=state!=="login";R.hidden=state!=="reset";SG.hidden=state!=="signup";CH.hidden=state!=="chg";st.hidden=["login","reset","signup","chg"].includes(state);
   if(state==="loading")st.innerHTML=`<div class="spin"></div><p style="text-align:center">Entrando…</p>`;
   if(state==="retry")st.innerHTML=`<h2>Sigues con tu sesión abierta</h2><p>Tu cuenta <b>${esc(info.email||"")}</b> sigue iniciada, pero no se pudo conectar con la base de datos (${esc(info.err||"sin conexión")}). Revisa el internet y toca Reintentar.</p><button class="btn" type="button" id="gRetry">Reintentar</button><button class="btn ghost" type="button" id="gOut">Salir</button>`;
   if(state==="norole")st.innerHTML=info.pend
@@ -3586,7 +3603,7 @@ function startFirebase(){
   if(FORCE){try{localStorage.removeItem(KEY+"-visit")}catch(_){}try{history.replaceState(history.state,"",location.pathname+location.hash)}catch(_){}auth.signOut().catch(()=>{}).finally(listen)}else listen();
 }
 let SIGNING=false;
-async function pedirAcceso(u,nombre){await FB.fs.doc("solicitudes/"+u.uid).set({nombre:nombre||u.email,correo:(u.email||"").toLowerCase(),fecha:new Date().toISOString().slice(0,10)})}
+async function pedirAcceso(u,nombre,x){x=x||{};await FB.fs.doc("solicitudes/"+u.uid).set({nombre:nombre||u.email,correo:(u.email||"").toLowerCase(),...(x.tel?{tel:x.tel}:{}),...(x.cc?{cc:x.cc}:{}),fecha:new Date().toISOString().slice(0,10)})}
 async function routeUser(u){
     const fs=FB.fs;
     gate("loading");
@@ -3621,12 +3638,27 @@ function authEvents(){
     $("gBtn").disabled=false});
   $("gForgot").onclick=()=>{$("gREmail").value=$("gEmail").value.trim();$("gRMsg").textContent="";gate("reset");setTimeout(()=>$("gREmail").focus(),50)};
   $("gBack").onclick=()=>gate("login");
+  $("gToChg").onclick=()=>{$("gCEmail").value=$("gEmail").value.trim();$("gCMsg").textContent="";gate("chg");setTimeout(()=>($("gCEmail").value?$("gCOld"):$("gCEmail")).focus(),50)};
+  $("gCBack").onclick=()=>gate("login");
+  $("gChg").addEventListener("submit",async e=>{e.preventDefault();const m=$("gCMsg"),em=$("gCEmail").value.trim(),op=$("gCOld").value,np=$("gCNew").value;m.className="msg err";
+    if(!/^\S+@\S+\.\S+$/.test(em)){m.textContent="Escribe un correo válido.";return}
+    if(!op){m.textContent="Escribe la contraseña de antes.";return}
+    if(np.length<8){m.textContent="La nueva contraseña debe tener mínimo 8 caracteres.";return}
+    if(np!==$("gCNew2").value){m.textContent="Las dos contraseñas nuevas no son iguales.";return}
+    if(!FB||!FB.auth.cambiarClave){m.textContent="Esta opción funciona con la app conectada a Google Drive.";return}
+    $("gCBtn").disabled=true;m.className="msg";m.textContent="Cambiando…";
+    try{await FB.auth.signInWithEmailAndPassword(em,op);await FB.auth.cambiarClave(op,np);["gCOld","gCNew","gCNew2"].forEach(i=>$(i).value="");toast("Contraseña cambiada. Desde ahora entras con la nueva.",6000)}
+    catch(err){m.className="msg err";m.textContent=/wrong-password/.test(String(err&&err.code))?"No se pudo guardar la nueva contraseña. Inténtalo otra vez.":authErr(err)}
+    $("gCBtn").disabled=false});
   $("gForgot2").onclick=$("gForgot").onclick;
   $("gToSign").onclick=()=>{$("sMail").value=$("gEmail").value.trim();$("sMsg").textContent="";gate("signup");setTimeout(()=>$("sNom").focus(),50)};
   $("gToLogin").onclick=()=>gate("login");
   $("gSign").addEventListener("submit",async e=>{e.preventDefault();const m=$("sMsg");m.className="msg err";
-    const nom=$("sNom").value.trim(),em=$("sMail").value.trim().toLowerCase(),p1=$("sPass").value,p2=$("sPass2").value;
-    if(nom.length<3){m.textContent="Escribe tu nombre completo.";return}
+    const nomb=$("sNom").value.trim().replace(/\s+/g," "),ape=$("sApe").value.trim().replace(/\s+/g," "),cc=$("sCC").value.replace(/\D/g,""),tel=$("sTel").value.replace(/[^\d+]/g,""),nom=(nomb+" "+ape).trim(),em=$("sMail").value.trim().toLowerCase(),p1=$("sPass").value,p2=$("sPass2").value;
+    if(nomb.length<2){m.textContent="Escribe tus nombres.";return}
+    if(ape.length<2){m.textContent="Escribe tus apellidos.";return}
+    if(cc.length<5){m.textContent="Escribe tu número de cédula.";return}
+    if(tel.replace(/\D/g,"").length<7){m.textContent="Escribe tu número de celular.";return}
     if(!/^\S+@\S+\.\S+$/.test(em)){m.textContent="Escribe un correo válido.";return}
     if(p1.length<8){m.textContent="La contraseña debe tener al menos 8 caracteres.";return}
     if(p1!==p2){m.textContent="Las dos contraseñas no coinciden.";return}
@@ -3637,7 +3669,7 @@ function authEvents(){
       const cred=await FB.auth.createUserWithEmailAndPassword(em,p1);
       try{await cred.user.updateProfile({displayName:nom})}catch(_){}
       if(SUPERADMINS[em])await FB.fs.doc("usuarios/"+cred.user.uid).set({nombre:nom,correo:em,rol:"admin"});
-      else await pedirAcceso(cred.user,nom);
+      else await pedirAcceso(cred.user,nom,{tel,cc});
       try{await cred.user.sendEmailVerification()}catch(_){}
       ["sPass","sPass2"].forEach(id=>$(id).value="");
       SIGNING=false;await routeUser(cred.user);
@@ -3664,7 +3696,7 @@ function listenUsers(){
   FB.fs.collection("solicitudes").onSnapshot(s=>{SOLS=s.docs.map(d=>({uid:d.id,...d.data()}));tUsers();
     const n=SOLS.length,nav=document.getElementById("navCfg");nav.dataset.n=n||"";cfgAdmins();cfTabBadges();if(n&&!S.cfTabSet){S.cfTabSet=1;cfTab("acceso")}},()=>{});
   FB.fs.collection("usuarios").onSnapshot(s=>{USERS=s.docs.map(d=>({uid:d.id,...d.data()})).sort((a,b)=>(a.nombre||"").localeCompare(b.nombre||"","es"));
-    if(canEdit())USERS.filter(u=>u.rol==="vendedor"&&!u.asesor&&(u.nombre||u.correo)).forEach(u=>{const a=u.nombre||u.correo;u.asesor=a;FB.fs.doc("usuarios/"+u.uid).set({nombre:u.nombre||"",correo:u.correo||"",rol:"vendedor",asesor:a}).catch(()=>{})});
+    if(canEdit())USERS.filter(u=>u.rol==="vendedor"&&!u.asesor&&u.nombre&&!/@/.test(u.nombre)).forEach(u=>{const a=u.nombre;u.asesor=a;FB.fs.doc("usuarios/"+u.uid).set({nombre:u.nombre||"",correo:u.correo||"",rol:"vendedor",asesor:a}).catch(()=>{})});
     syncVendAse();
     tUsers();cfgAdmins();try{tAsig()}catch(e){}},()=>{});
 }
@@ -3685,7 +3717,7 @@ function tUsers(){
     <button type="button" class="btn sm ghost" data-av="copy">Copiar mensaje</button><button type="button" class="iconb" data-av="x" aria-label="Cerrar">✕</button></div>`:"";
   up.innerHTML=avH+(SOLS.length?`<div class="cfsec" style="border-top:0;border-bottom:1px solid var(--line);background:var(--warn-soft)"><h3>Solicitudes de acceso (${SOLS.length})</h3>
     <div class="tbl"><table><thead><tr><th>Nombre</th><th>Correo</th><th>Fecha</th><th>Rol que le das</th><th>Asesor vinculado</th><th class="r"></th></tr></thead><tbody>
-    ${SOLS.map(u=>{const sr=(S.solRol||{})[u.uid]||"";return`<tr data-s="${esc(u.uid)}" data-rol="${sr}"><td><b>${esc(u.nombre)}</b></td><td>${esc(u.correo)}</td><td class="n">${dshow(u.fecha)}</td>
+    ${SOLS.map(u=>{const sr=(S.solRol||{})[u.uid]||"";return`<tr data-s="${esc(u.uid)}" data-rol="${sr}"><td><b>${esc(u.nombre)}</b>${u.cc?`<div class="pdet">C.C. ${esc(u.cc)}</div>`:""}${u.tel?`<div class="pdet">Cel. ${esc(u.tel)}</div>`:""}</td><td>${esc(u.correo)}</td><td class="n">${dshow(u.fecha)}</td>
       <td><div class="rolpick" role="radiogroup" aria-label="Rol para ${esc(u.nombre)}">${[["admin","Administrador"],["gerencia","Gerencia"],["vendedor","Vendedor"]].map(([k,t])=>`<button type="button" class="rp" data-rol="${k}" role="radio" aria-checked="${k===sr}">${t}</button>`).join("")}</div></td>
       <td><span class="sAw"${sr==="vendedor"?"":" hidden"}>${Object.keys(DB.asesores||{}).length?`<select class="sA" aria-label="Asesor para ${esc(u.nombre)}">${aseOpts("")}</select>`:`<span class="note" style="padding:0">Quedará con su propio nombre</span>`}</span><span class="sAn note" style="padding:0"${sr==="vendedor"?" hidden":""}>Solo para vendedores</span></td>
       <td class="act" style="text-align:right;white-space:nowrap"><button class="btn sm" data-sa="ok">Aprobar</button> <button class="btn sm danger" data-sa="no">Rechazar</button></td></tr>`}).join("")}
@@ -3698,7 +3730,7 @@ function tUsers(){
 function userEvents(){
   const $=id=>document.getElementById(id);
   $("uPend").addEventListener("click",async e=>{const b=e.target.closest("button[data-sa]");if(!b)return;const tr=b.closest("tr"),uid=tr.dataset.s,u=SOLS.find(x=>x.uid===uid);
-    try{if(b.dataset.sa==="ok"){const rol=tr.dataset.rol||"",sa=tr.querySelector(".sA"),ase=sa?sa.value:"";if(!rol){toast("Toca el rol que le das a "+(u.nombre||"esta persona")+": Administrador, Vendedor o Consulta.");return}const ase2=rol==="vendedor"?(ase||u.nombre||u.correo||""):"";if(rol==="vendedor")ensureAsesor(ase2,u.correo);await FB.fs.doc("usuarios/"+uid).set({nombre:u.nombre||"",correo:u.correo||"",rol,asesor:ase2});await FB.fs.doc("solicitudes/"+uid).delete();S.aviso={nombre:u.nombre||"",correo:u.correo||"",rol};tUsers();toast(`Aprobado: ${u.nombre} como ${ROLN[rol]}. Envíale el correo de aviso.`)}
+    try{if(b.dataset.sa==="ok"){const rol=tr.dataset.rol||"",sa=tr.querySelector(".sA"),ase=sa?sa.value:"";if(!rol){toast("Toca el rol que le das a "+(u.nombre||"esta persona")+": Administrador, Vendedor o Consulta.");return}const nm=/@/.test(u.nombre||"")?"":(u.nombre||"");const ase2=rol==="vendedor"?(ase||nm):"";if(rol==="vendedor"&&ase2){ensureAsesor(ase2,u.correo);const e=Object.entries(DB.asesores||{}).find(([,a])=>normA(a.nombre)===normA(ase2));if(e&&((u.tel&&!e[1].tel)||(u.cc&&!e[1].cc))){if(u.tel&&!e[1].tel)e[1].tel=u.tel;if(u.cc&&!e[1].cc)e[1].cc=u.cc;save({ase:[e[0]]})}}await FB.fs.doc("usuarios/"+uid).set({nombre:u.nombre||"",correo:u.correo||"",rol,asesor:ase2});await FB.fs.doc("solicitudes/"+uid).delete();S.aviso={nombre:u.nombre||"",correo:u.correo||"",rol};tUsers();toast(`Aprobado: ${u.nombre} como ${ROLN[rol]}. Envíale el correo de aviso.`)}
       else{if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Confirmar";setTimeout(()=>{if(b.isConnected){b.dataset.sure="";b.textContent="Rechazar"}},3500);return}
         await FB.fs.doc("solicitudes/"+uid).delete();toast("Solicitud rechazada: "+u.nombre)}}catch(err){toast(authErr(err))}});
   $("uForm").addEventListener("submit",async e=>{e.preventDefault();const m=$("uMsg");m.className="msg err";
@@ -4079,12 +4111,18 @@ function plEvents(){const $=id=>document.getElementById(id);if(!$("tPl"))return;
     if(save({l:ids})){refresh();plTable();const m=$("plMsg");m.className="msg";m.textContent=`✓ Guardado en ${ids.length} lote${ids.length>1?"s":""}. Ya se ve así en el plano.`;toast("Datos del plano guardados.")}});
   $("plTxtSave").addEventListener("click",()=>{if(!canEdit())return;const c={...(DB.config||{})};document.querySelectorAll("#admPlano [data-k]").forEach(i=>{const v=i.value.trim();if(!v||v===DEFAULT_CFG[i.dataset.k])delete c[i.dataset.k];else c[i.dataset.k]=v});
     DB.config=c;if(save({cfg:true})){applyConfig();const m=$("plTxtMsg");m.className="msg";m.textContent="✓ Textos guardados. Ya se ven en el plano."}})}
+// descuentos: L.desc = {t:"%"|"$", v:numero}
+function descAmt(d,valor){if(!d||!(+d.v>0)||!(valor>0))return 0;const a=d.t==="%"?valor*Math.min(+d.v,100)/100:+d.v;return Math.min(valor,Math.round(a))}
+function descTxt(d){return !d||!(+d.v>0)?"":d.t==="%"?`${String(+d.v).replace(".",",")}%`:fmt(+d.v)}
+function descParse(t){t=String(t||"").trim();if(!t||t==="0")return null;const pc=/%/.test(t);let n=pc?parseFloat(t.replace(",",".").replace(/[^\d.]/g,"")):+t.replace(/[^\d]/g,"");if(!(n>0))return undefined;if(pc&&n>100)return undefined;return{t:pc?"%":"$",v:n}}
+let PD={};
 function prTable(){
   const mz=document.getElementById("prMz").value,est=document.getElementById("prEst").value;
   const L=LOTS.filter(l=>(!mz||l.mz==mz)&&(!est||l.estado===est));
   document.getElementById("tPr").innerHTML=L.map(l=>{const v=PR[l.id]??l.valor;return`<tr><td><b>${esc(l.n)}</b></td><td>${l.mz}</td><td><span class="pill ${l.estado}">${ESTN[l.estado]}</span></td><td class="r n">${m2f(l.area)}</td>
-    <td class="r"><input type="number" class="prV" data-id="${l.id}" value="${Math.round(v)}" step="1000" style="width:150px;text-align:right${PR[l.id]!==undefined?";border-color:var(--warn);background:var(--warn-soft)":""}"></td><td class="r"><input type="number" class="prM" data-id="${l.id}" value="${Math.round(v/l.area)}" step="500" aria-label="Valor m² del lote ${esc(l.n)}" style="width:120px;text-align:right"></td></tr>`}).join("")||`<tr><td colspan="6" class="note">No hay lotes con ese filtro.</td></tr>`;
-  const n=Object.keys(PR).length,b=document.getElementById("prSave");b.disabled=!n;b.textContent=n?`Guardar precios (${n})`:"Guardar precios";
+    <td class="r"><input type="number" class="prV" data-id="${l.id}" value="${Math.round(v)}" step="1000" style="width:150px;text-align:right${PR[l.id]!==undefined?";border-color:var(--warn);background:var(--warn-soft)":""}"></td><td class="r"><input type="number" class="prM" data-id="${l.id}" value="${Math.round(v/l.area)}" step="500" aria-label="Valor m² del lote ${esc(l.n)}" style="width:120px;text-align:right"></td>
+    ${(()=>{const d=l.id in PD?PD[l.id]:(l.L&&l.L.desc)||null,a=l.vendido?0:descAmt(d,v);return`<td class="r"><input class="prD" data-id="${l.id}" value="${esc(d?(d.t==="%"?String(+d.v).replace(".",",")+"%":String(Math.round(+d.v))):"")}" placeholder="Ej.: 5000000 o 10%"${l.vendido?" disabled title=\"Ya vendido: conserva su precio de venta\"":""} aria-label="Descuento del lote ${esc(l.n)}" style="width:150px;text-align:right${l.id in PD?";border-color:var(--warn);background:var(--warn-soft)":""}"></td><td class="r n">${a?`<b style="color:var(--ok,#1f7a4d)">${fmt(v-a)}</b><div class="pdet">− ${fmt(a)}</div>`:`<span class="note" style="padding:0">—</span>`}</td>`})()}</tr>`}).join("")||`<tr><td colspan="8" class="note">No hay lotes con ese filtro.</td></tr>`;
+  const n=new Set([...Object.keys(PR),...Object.keys(PD)]).size,b=document.getElementById("prSave");b.disabled=!n;b.textContent=n?`Guardar precios (${n})`:"Guardar precios";
 }
 function adminEvents(){
   const $=id=>document.getElementById(id);
@@ -4099,15 +4137,20 @@ function adminEvents(){
   $("comDef").addEventListener("click",e=>{const b=e.currentTarget;if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Confirmar";setTimeout(()=>{b.dataset.sure="";b.textContent="Volver a la política original"},3500);return}
     b.dataset.sure="";b.textContent="Volver a la política original";DB.comcfg={};if(save({com:true})){refresh();cmsg("Se restableció la política original.")}});
   $("prMz").addEventListener("change",prTable);$("prEst").addEventListener("change",prTable);
-  $("tPr").addEventListener("change",e=>{const mi=e.target.closest(".prM");if(mi){const l=byId[mi.dataset.id],m=+mi.value;if(!(m>0)){prTable();return}const v=Math.round(m*l.area);if(v===Math.round(l.valor))delete PR[l.id];else PR[l.id]=v;prTable();return}
+  $("tPr").addEventListener("change",e=>{const di=e.target.closest(".prD");if(di){const l=byId[di.dataset.id],d=descParse(di.value);if(d===undefined){toast("Escribe el descuento en pesos (ej.: 5000000) o en porcentaje (ej.: 10%). El porcentaje no puede pasar de 100%.");prTable();return}
+      const cur=(l.L&&l.L.desc)||null;if(JSON.stringify(d)===JSON.stringify(cur&&+cur.v>0?{t:cur.t,v:+cur.v}:null))delete PD[l.id];else PD[l.id]=d;prTable();return}const mi=e.target.closest(".prM");if(mi){const l=byId[mi.dataset.id],m=+mi.value;if(!(m>0)){prTable();return}const v=Math.round(m*l.area);if(v===Math.round(l.valor))delete PR[l.id];else PR[l.id]=v;prTable();return}
     const i=e.target.closest(".prV");if(!i)return;const l=byId[i.dataset.id],v=Math.round(+i.value);
     if(!(v>0)){i.value=Math.round(l.valor);return}if(v===Math.round(l.valor))delete PR[l.id];else PR[l.id]=v;prTable()});
   $("prApply").addEventListener("click",()=>{const p=parseFloat($("prPct").value);if(!p){$("prNote").textContent="Escribe un porcentaje, por ejemplo 5 para subir o -3 para bajar.";return}
     const mz=$("prMz").value,est=$("prEst").value;let n=0;
     LOTS.filter(l=>(!mz||l.mz==mz)&&(!est||l.estado===est)).forEach(l=>{PR[l.id]=Math.round((PR[l.id]??l.valor)*(1+p/100)/1000)*1000;n++});
     $("prNote").textContent=`Se ajustaron ${n} lotes un ${p}%. Revisa y oprime «Guardar precios».`;prTable()});
-  $("prSave").addEventListener("click",()=>{const ids=Object.keys(PR);if(!ids.length||ROLE!=="admin")return;
-    ids.forEach(id=>{DB.lotes[id]={...(DB.lotes[id]||{}),valor:PR[id]};delete PR[id]});
+  const dscSel=()=>{const mz=$("prMz").value,est=$("prEst").value;return LOTS.filter(l=>!l.vendido&&(!mz||l.mz==mz)&&(!est||l.estado===est))};
+  $("prDscApply").addEventListener("click",()=>{const d=descParse($("prDsc").value);if(!d){$("prNote").textContent="Escribe el descuento: en pesos (ej.: 5000000) o en porcentaje (ej.: 10%).";return}
+    const L=dscSel();L.forEach(l=>PD[l.id]=d);$("prNote").textContent=`Descuento de ${descTxt(d)} puesto en ${L.length} lotes disponibles. Revisa y oprime «Guardar precios».`;prTable()});
+  $("prDscOff").addEventListener("click",()=>{const L=dscSel().filter(l=>(l.L&&l.L.desc)||PD[l.id]);L.forEach(l=>PD[l.id]=null);$("prNote").textContent=L.length?`Se quitará el descuento a ${L.length} lotes. Oprime «Guardar precios».`:"Ningún lote de la lista tiene descuento.";prTable()});
+  $("prSave").addEventListener("click",()=>{const ids=[...new Set([...Object.keys(PR),...Object.keys(PD)])];if(!ids.length||ROLE!=="admin")return;
+    ids.forEach(id=>{const L={...(DB.lotes[id]||{})};if(id in PR)L.valor=PR[id];if(id in PD){if(PD[id])L.desc=PD[id];else delete L.desc}DB.lotes[id]=L;delete PR[id];delete PD[id]});
     if(save({l:ids})){refresh();toast(`Precios guardados en ${ids.length} lotes.`)}});
   // asesores
   let editA=null;
@@ -4343,7 +4386,7 @@ function init(){
   document.getElementById("tMz").addEventListener("click",e=>{const r=e.target.closest("tr[data-mz]");if(!r)return;S.mz=r.dataset.mz;document.getElementById("fMz").value=S.mz;S.mode="recaudo";document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.mode==="recaudo"));setView("plano");paintMap()});
   document.getElementById("coF").addEventListener("change",e=>{S.coF=e.target.value;comisiones()});
   document.getElementById("coQ").addEventListener("input",e=>{S.coQ=e.target.value.trim();comisiones()});
-  document.getElementById("smLot").addEventListener("change",e=>{const l=byId[e.target.value];if(l){document.getElementById("smLista").value=l.valor;document.getElementById("smPrecio").value=l.valor}simular()});
+  document.getElementById("smLot").addEventListener("change",e=>{const l=byId[e.target.value];if(l){document.getElementById("smLista").value=l.valor;document.getElementById("smPrecio").value=l.valor-(l.desc||0)}simular()});
   ["smLista","smPrecio"].forEach(id=>document.getElementById(id).addEventListener("input",simular));
   ["tCo","tCp"].forEach(id=>document.getElementById(id).addEventListener("click",e=>{const r=e.target.closest("tr[data-id]");if(r)go("plano",r.dataset.id)}));
   document.getElementById("tEst").addEventListener("click",e=>{const r=e.target.closest("tr[data-e]");if(!r)return;S.estado=r.dataset.e;S.mode="estado";S.mz="";document.getElementById("fMz").value="";
