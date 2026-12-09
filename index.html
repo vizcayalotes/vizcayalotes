@@ -1869,7 +1869,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     createUserWithEmailAndPassword:function(e,p){return call("register",{email:e,pw:p,rem:PERSIST!=="session"}).then(function(j){TOKEN=j.s;tokenSet(j.s,PERSIST!=="session");return setUser(j.user).then(function(){return{user:USER}})})},
     sendPasswordResetEmail:function(e){return call("reset",{email:e})},
     signOut:function(){var t=TOKEN;TOKEN=null;tokenSet(null);if(t)call("logout",{s:t}).catch(function(){});return setUser(null)},
-    cambiarClave:function(oldp,nw){return call("chpw",{old:oldp,nw:nw})}};
+    cambiarClave:function(oldp,nw){return call("chpw",{old:oldp,nw:nw})},
+    ponerClave:function(email,pw,nombre){return call("setpw",{email:email,pw:pw,nombre:nombre||""})}};
   function init(){if(READY)return;READY=true;
     if(!TOKEN){ALIS.slice().forEach(function(f){f(null)});return}
     call("me").then(function(j){if(!j.user){TOKEN=null;tokenSet(null)}return setUser(j.user)}).catch(function(){USER=null;ALIS.slice().forEach(function(f){f(null)})})}
@@ -3755,7 +3756,7 @@ function tUsers(){
   tb.innerHTML=USERS.map(u=>`<tr data-u="${esc(u.uid)}"><td><b>${esc(u.nombre)||"—"}</b>${USER&&u.uid===USER.uid?' <span class="tag">tú</span>':""}${isSuper(u)?' <span class="tag" title="Nadie la puede quitar ni cambiar">principal</span>':""}</td><td>${esc(u.correo)||"—"}</td>
     <td><select class="uR" aria-label="Rol de ${esc(u.nombre)}"${(USER&&u.uid===USER.uid)||isSuper(u)?" disabled":""}>${rolOpts(u.rol)}</select></td>
     <td>${u.rol==="vendedor"?`<select class="uA" aria-label="Asesor de ${esc(u.nombre)}">${aseOpts(u.asesor||"")}</select>`:`<span class="note" style="padding:0">—</span>`}</td>
-    <td class="act" style="text-align:right;white-space:nowrap">${u.correo?`<button class="btn sm ghost" data-ua="reset">Enviar enlace de contraseña</button>`:""} ${(USER&&u.uid===USER.uid)||isSuper(u)?"":`<button class="btn sm danger" data-ua="del">Quitar acceso</button>`}</td></tr>`).join("")||`<tr><td colspan="5" class="note">Todavía no hay usuarios.</td></tr>`;
+    <td class="act" style="text-align:right;white-space:nowrap">${S.uPw===u.uid?`<span style="display:inline-flex;gap:6px;align-items:center"><input type="text" class="uPwI" placeholder="Nueva contraseña (mín. 8)" autocomplete="off" style="width:200px;padding:7px 10px;border:1px solid var(--line);border-radius:8px"><button class="btn sm" data-ua="pwsave">Guardar</button><button class="btn sm ghost" data-ua="pwno">Cancelar</button></span>`:`${u.correo&&FB&&FB.auth&&FB.auth.ponerClave&&(!isSuper(u)||isSuper({correo:USER&&USER.email}))?`<button class="btn sm" data-ua="pw">Poner contraseña</button> `:""}${u.correo?`<button class="btn sm ghost" data-ua="reset">Enviar enlace de contraseña</button>`:""}`} ${(USER&&u.uid===USER.uid)||isSuper(u)?"":`<button class="btn sm danger" data-ua="del">Quitar acceso</button>`}</td></tr>`).join("")||`<tr><td colspan="5" class="note">Todavía no hay usuarios.</td></tr>`;
 }
 function userEvents(){
   const $=id=>document.getElementById(id);
@@ -3796,6 +3797,10 @@ function userEvents(){
   $("uPend").addEventListener("click",e=>{const b=e.target.closest(".rp");if(!b)return;const tr=b.closest("tr");tr.dataset.rol=b.dataset.rol;(S.solRol=S.solRol||{})[tr.dataset.s]=b.dataset.rol;
     tr.querySelectorAll(".rp").forEach(x=>x.setAttribute("aria-checked",x===b?"true":"false"));const v=b.dataset.rol==="vendedor";tr.querySelector(".sAw").hidden=!v;tr.querySelector(".sAn").hidden=v});setTimeout(uAseSync,0);
   $("tUs").addEventListener("click",async e=>{const b=e.target.closest("button[data-ua]");if(!b)return;const uid=b.closest("tr").dataset.u,u=USERS.find(x=>x.uid===uid);
+    if(b.dataset.ua==="pw"){S.uPw=uid;tUsers();const i=document.querySelector("#tUs .uPwI");if(i)i.focus();return}
+    if(b.dataset.ua==="pwno"){S.uPw=null;tUsers();return}
+    if(b.dataset.ua==="pwsave"){const i=b.closest("tr").querySelector(".uPwI"),pw=i.value;if(pw.length<8){toast("La contraseña debe tener mínimo 8 caracteres.");i.focus();return}
+      b.disabled=true;try{await FB.auth.ponerClave(u.correo,pw,u.nombre);S.uPw=null;tUsers();toast(`Listo: ${u.nombre||u.correo} ya entra con su correo y la contraseña nueva.`,6000)}catch(err){b.disabled=false;toast(/permission/.test(String(err&&err.code))?"No tienes permiso para cambiar esta contraseña.":authErr(err))}return}
     if(b.dataset.ua==="reset"){try{await FB.auth.sendPasswordResetEmail(u.correo);toast(((window.firebase&&firebase.__drive)?"Enviamos una contraseña temporal a ":"Enviamos el enlace a ")+u.correo)}catch(err){toast(authErr(err))}return}
     if(b.dataset.ua==="del"&&isSuper(u)){toast("Esta cuenta es administradora principal: no se puede quitar.");return}
     if(b.dataset.ua==="del"){if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Confirmar";setTimeout(()=>{if(b.isConnected){b.dataset.sure="";b.textContent="Quitar acceso"}},3500);return}
