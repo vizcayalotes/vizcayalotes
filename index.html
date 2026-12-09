@@ -714,7 +714,7 @@ html.xmas .hbanner{border:2px solid var(--xgold)}
       <div class="msg" id="gCMsg" role="alert"></div>
     </form>
     <form id="gReset" novalidate hidden>
-      <div><h2>Recuperar contraseña</h2><p>Escribe el correo con el que entras. Te enviaremos a ese correo un enlace para que crees una contraseña nueva.</p></div>
+      <div><h2>Recuperar contraseña</h2><p>Escribe el correo con el que entras. Le llega un aviso a la administración y te enviarán una contraseña temporal a ese correo.</p></div>
       <label class="fi"><span class="sr">Correo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg><input type="email" id="gREmail" autocomplete="username" inputmode="email" placeholder="Correo" required></label>
       <button class="btn big" type="submit" id="gRBtn">Enviar enlace</button>
       <button type="button" class="lnk2" id="gBack">Volver a iniciar sesión</button>
@@ -743,6 +743,7 @@ html.xmas .hbanner{border:2px solid var(--xgold)}
       <button type="button" draggable="false" data-v="reportes" class="noc" id="navRep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Reportes masivos</button>
       <button type="button" draggable="false" data-v="usuarios" id="navUsers" hidden style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Usuarios</button>
       <button type="button" draggable="false" data-v="config" class="adm" id="navCfg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Configuración</button>
+      <button type="button" draggable="false" data-v="cuenta" class="vshow" id="navCuenta" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Configuración</button>
       <button type="button" draggable="false" data-v="papelera" class="adm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>Papelera<span class="navbadge" id="papN" hidden></span></button>
     </nav>
     <div class="side-foot"><p class="lema" data-cfg="lema"></p><span class="lema-line"></span></div>
@@ -1059,7 +1060,7 @@ html.xmas .hbanner{border:2px solid var(--xgold)}
           <div class="panel-h"><h2>Usuarios y permisos</h2><span style="color:var(--muted);font-size:12.5px">Quién entra a la app y qué puede hacer</span></div>
           <div class="cfsec" style="border-top:0;padding-bottom:0"><div id="cfAdmins"></div></div>
           <div id="uBody">
-          <div id="uPend"></div>
+          <div id="uRec"></div><div id="uPend"></div>
           <form class="cform" id="uForm" style="padding:14px 16px;border-bottom:1px solid var(--line)" novalidate>
             <label class="fl">Nombre<input id="uNom" autocomplete="off" required></label>
             <label class="fl">Correo<input id="uMail" type="email" autocomplete="off" required></label>
@@ -1199,6 +1200,20 @@ html.xmas .hbanner{border:2px solid var(--xgold)}
           <div class="panel" id="movPanel">
             <div class="panel-h"><h2>Movimientos</h2><span class="hint2" id="movCount"></span><button type="button" class="btn sm ghost wr" id="movClear" hidden style="margin-left:auto">Borrar todos</button></div>
             <div class="tbl" style="max-height:360px;overflow:auto"><table><thead><tr><th>Fecha y hora</th><th>Tipo</th><th>Detalle</th><th>Hecho por</th><th></th></tr></thead><tbody id="tMov"></tbody></table></div>
+          </div>
+        </section>
+
+        <section id="v-cuenta" hidden class="stack">
+          <div class="panel" style="max-width:560px">
+            <div class="panel-h"><h2>Cambiar contraseña</h2></div>
+            <form id="ctaForm" style="padding:16px;display:grid;grid-template-columns:1fr;gap:12px" novalidate>
+              <p class="note" style="padding:0">Escribe tu contraseña actual (o la temporal que te envió la administración) y la nueva. Desde ahí entras siempre con la nueva.</p>
+              <label class="fl">Contraseña actual<input type="password" id="ctaOld" autocomplete="current-password" required></label>
+              <label class="fl">Nueva contraseña (mínimo 8)<input type="password" id="ctaNew" autocomplete="new-password" required></label>
+              <label class="fl">Repite la nueva<input type="password" id="ctaNew2" autocomplete="new-password" required></label>
+              <div><button class="btn" type="submit" id="ctaBtn">Guardar contraseña</button></div>
+              <div class="msg" id="ctaMsg" role="alert"></div>
+            </form>
           </div>
         </section>
 
@@ -3608,6 +3623,7 @@ function applyRole(){
   if(ROLE!=="admin"&&["comisiones","recaudo","config"].includes(S.view))setView("inicio");
   if(ROLE==="consulta"&&S.view==="recibo")setView("inicio");
   document.getElementById("navUsers").hidden=true;
+  try{document.getElementById("navCuenta").hidden=ROLE==="admin"||(typeof VISIT!=="undefined"&&VISIT)||!USER||!USER.uid||!(FB&&FB.auth&&FB.auth.cambiarClave)}catch(e){}
   const nm=(USER&&(USER.nombre||USER.email))||"Administración";
   document.getElementById("whoName").textContent=nm;document.getElementById("whoRol").textContent=ROLN[ROLE]||ROLE;
   document.getElementById("whoAv").textContent=initials(nm);
@@ -3710,7 +3726,7 @@ function authEvents(){
     if(!/^\S+@\S+\.\S+$/.test(em)){m.className="msg err";m.textContent="Escribe un correo válido.";return}
     if(!FB){m.className="msg err";m.textContent="Falta conectar Firebase.";return}
     $("gRBtn").disabled=true;
-    try{await FB.auth.sendPasswordResetEmail(em);m.className="msg";m.textContent=(window.firebase&&firebase.__drive)?"Listo. Si ese correo tiene acceso, te llegó una contraseña temporal. Revisa también la carpeta de spam.":"Listo. Si ese correo tiene acceso, te llegó un enlace para crear una contraseña nueva. Revisa también la carpeta de spam."}
+    try{await FB.auth.sendPasswordResetEmail(em);m.className="msg";m.textContent=(window.firebase&&firebase.__drive)?"Listo. La administración recibió tu solicitud y te enviará una contraseña temporal a tu correo. Cuando entres, cámbiala en Configuración → Cambiar contraseña.":"Listo. Si ese correo tiene acceso, te llegó un enlace para crear una contraseña nueva. Revisa también la carpeta de spam."}
     catch(err){if(/user-not-found/.test(String(err.code))){m.className="msg";m.textContent=(window.firebase&&firebase.__drive)?"Listo. Si ese correo tiene acceso, te llegó una contraseña temporal. Revisa también la carpeta de spam.":"Listo. Si ese correo tiene acceso, te llegó un enlace para crear una contraseña nueva. Revisa también la carpeta de spam."}else{m.className="msg err";m.textContent=authErr(err)}}
     $("gRBtn").disabled=false});
   if(window.firebase&&firebase.__drive){const cp=$("bChPw");cp.hidden=false;cp.onclick=e=>{e.stopPropagation();$("chPwBox").hidden=!$("chPwBox").hidden};$("chPwBox").addEventListener("click",e=>e.stopPropagation());
@@ -3723,7 +3739,28 @@ function authEvents(){
 // ---------- usuarios (solo administrador, Firebase) ----------
 let USERS=[];
 let SOLS=[];
-function listenUsers(){
+let RECUP=[];
+function cuentaEvents(){const f=document.getElementById("ctaForm");if(!f||f.dataset.on)return;f.dataset.on="1";
+  f.addEventListener("submit",async e=>{e.preventDefault();const $=id=>document.getElementById(id),m=$("ctaMsg"),op=$("ctaOld").value,np=$("ctaNew").value;m.className="msg err";
+    if(!op){m.textContent="Escribe tu contraseña actual.";return}if(np.length<8){m.textContent="La nueva debe tener mínimo 8 caracteres.";return}if(np!==$("ctaNew2").value){m.textContent="Las dos contraseñas nuevas no son iguales.";return}
+    $("ctaBtn").disabled=true;try{await FB.auth.cambiarClave(op,np);["ctaOld","ctaNew","ctaNew2"].forEach(i=>$(i).value="");m.className="msg";m.textContent="Listo. Tu contraseña quedó cambiada."}
+    catch(err){m.textContent=/wrong-password/.test(String(err&&err.code))?"La contraseña actual no es correcta.":authErr(err)}$("ctaBtn").disabled=false})}
+function tempPw(){const c="abcdefghjkmnpqrstuvwxyz23456789";let t="Vz-";for(let i=0;i<7;i++)t+=c[Math.floor(Math.random()*c.length)];return t}
+function tRecup(){const box=document.getElementById("uRec");if(!box)return;const R=ROLE==="admin"?RECUP:[];
+  box.innerHTML=R.length?`<div class="cfsec" style="background:#fff7e6;border-left:4px solid #e0a100"><h3 style="margin:0 0 6px">🔑 ${R.length} ${R.length===1?"persona necesita":"personas necesitan"} recuperar su contraseña</h3><p class="note" style="padding:0 0 8px">Escribe la contraseña temporal (o deja la sugerida) y toca «Poner y enviar correo»: queda puesta en su cuenta y se abre el correo en Gmail con la contraseña para que lo envíes. Luego la persona la cambia en Configuración → Cambiar contraseña.</p>
+    <div class="tbl"><table><thead><tr><th>Nombre</th><th>Correo</th><th>Pidió</th><th>Contraseña temporal</th><th class="r"></th></tr></thead><tbody>${R.map(x=>`<tr data-rc="${esc(x.id)}"><td><b>${esc(x.nombre||"—")}</b></td><td>${esc(x.correo)}</td><td class="n">${esc(x.fecha?new Date(x.fecha).toLocaleString("es-CO",{dateStyle:"medium",timeStyle:"short"}):"")}</td><td><input class="rcPw" value="${tempPw()}" style="width:150px;padding:7px 10px;border:1px solid var(--line);border-radius:8px" aria-label="Contraseña temporal para ${esc(x.correo)}"></td><td class="act" style="text-align:right;white-space:nowrap"><button class="btn sm" data-rca="ok">Poner y enviar correo</button> <button class="btn sm ghost" data-rca="no">Descartar</button></td></tr>`).join("")}</tbody></table></div></div>`:"";
+  const nav=document.getElementById("navCfg");if(nav)nav.dataset.n=((SOLS||[]).length+R.length)||""}
+function listenRecup(){if(ROLE!=="admin"||listenRecup.on)return;listenRecup.on=1;
+  FB.fs.collection("recuperar").onSnapshot(sn=>{RECUP=sn.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.fecha||"").localeCompare(String(a.fecha||"")));tRecup();try{bell()}catch(e){}},()=>{});
+  document.getElementById("uRec").addEventListener("click",async e=>{const b=e.target.closest("[data-rca]");if(!b)return;const tr=b.closest("tr"),x=RECUP.find(y=>y.id===tr.dataset.rc);if(!x)return;
+    if(b.dataset.rca==="no"){try{await FB.fs.doc("recuperar/"+x.id).delete();RECUP=RECUP.filter(y=>y!==x);tRecup();bell()}catch(err){toast(authErr(err))}return}
+    const pw=tr.querySelector(".rcPw").value.trim();if(pw.length<8){toast("La contraseña temporal debe tener mínimo 8 caracteres.");return}
+    b.disabled=true;try{await FB.auth.ponerClave(x.correo,pw,x.nombre);
+      const C=CFG(),su="Vizcaya Lake House · Tu contraseña temporal",body=`Hola${x.nombre?" "+x.nombre.split(" ")[0]:""}:\n\nTu contraseña temporal para entrar a la app de Vizcaya Lake House es:\n\n    ${pw}\n\nEntra con tu correo (${x.correo}) y esta contraseña${C.enlaceApp?" en "+C.enlaceApp:""}.\nDespués cámbiala en Configuración → Cambiar contraseña.\n\n${C.empresa||"Promotora Vizcaya Lake House S.A.S"}`;
+      window.open(gmailUrl(x.correo,su,body),"_blank","noopener");
+      await FB.fs.doc("recuperar/"+x.id).delete().catch(()=>{});RECUP=RECUP.filter(y=>y!==x);tRecup();bell();toast(`Contraseña temporal puesta a ${x.nombre||x.correo}. Envía el correo que se abrió en Gmail.`,7000)}
+    catch(err){b.disabled=false;toast(/permission/.test(String(err&&err.code))?"No tienes permiso para cambiar esta contraseña.":authErr(err))}})}
+function listenUsers(){try{listenRecup()}catch(e){}
   FB.fs.collection("solicitudes").onSnapshot(s=>{SOLS=s.docs.map(d=>({uid:d.id,...d.data()}));tUsers();
     const n=SOLS.length,nav=document.getElementById("navCfg");nav.dataset.n=n||"";cfgAdmins();cfTabBadges();if(n&&!S.cfTabSet){S.cfTabSet=1;cfTab("acceso")}},()=>{});
   FB.fs.collection("usuarios").onSnapshot(s=>{USERS=s.docs.map(d=>({uid:d.id,...d.data()})).sort((a,b)=>(a.nombre||"").localeCompare(b.nombre||"","es"));
@@ -3758,7 +3795,7 @@ function tUsers(){
     <td>${u.rol==="vendedor"?`<select class="uA" aria-label="Asesor de ${esc(u.nombre)}">${aseOpts(u.asesor||"")}</select>`:`<span class="note" style="padding:0">—</span>`}</td>
     <td class="act" style="text-align:right;white-space:nowrap">${S.uPw===u.uid?`<span style="display:inline-flex;gap:6px;align-items:center"><input type="text" class="uPwI" placeholder="Nueva contraseña (mín. 8)" autocomplete="off" style="width:200px;padding:7px 10px;border:1px solid var(--line);border-radius:8px"><button class="btn sm" data-ua="pwsave">Guardar</button><button class="btn sm ghost" data-ua="pwno">Cancelar</button></span>`:`${u.correo&&FB&&FB.auth&&FB.auth.ponerClave&&(!isSuper(u)||isSuper({correo:USER&&USER.email}))?`<button class="btn sm" data-ua="pw">Poner contraseña</button> `:""}${u.correo?`<button class="btn sm ghost" data-ua="reset">Enviar enlace de contraseña</button>`:""}`} ${(USER&&u.uid===USER.uid)||isSuper(u)?"":`<button class="btn sm danger" data-ua="del">Quitar acceso</button>`}</td></tr>`).join("")||`<tr><td colspan="5" class="note">Todavía no hay usuarios.</td></tr>`;
 }
-function userEvents(){
+function userEvents(){try{cuentaEvents()}catch(e){}
   const $=id=>document.getElementById(id);
   $("uPend").addEventListener("click",async e=>{const b=e.target.closest("button[data-sa]");if(!b)return;const tr=b.closest("tr"),uid=tr.dataset.s,u=SOLS.find(x=>x.uid===uid);
     try{if(b.dataset.sa==="ok"){const rol=tr.dataset.rol||"",sa=tr.querySelector(".sA"),ase=sa?sa.value:"";if(!rol){toast("Toca el rol que le das a "+(u.nombre||"esta persona")+": Administrador, Vendedor o Consulta.");return}const nm=/@/.test(u.nombre||"")?"":(u.nombre||"");const ase2=rol==="vendedor"?(ase||nm):"";if(rol==="vendedor"&&ase2){ensureAsesor(ase2,u.correo);const e=Object.entries(DB.asesores||{}).find(([,a])=>normA(a.nombre)===normA(ase2));if(e&&((u.tel&&!e[1].tel)||(u.cc&&!e[1].cc))){if(u.tel&&!e[1].tel)e[1].tel=u.tel;if(u.cc&&!e[1].cc)e[1].cc=u.cc;save({ase:[e[0]]})}}await FB.fs.doc("usuarios/"+uid).set({nombre:u.nombre||"",correo:u.correo||"",rol,asesor:ase2});await FB.fs.doc("solicitudes/"+uid).delete();S.aviso={nombre:u.nombre||"",correo:u.correo||"",rol};tUsers();toast(`Aprobado: ${u.nombre} como ${ROLN[rol]}. Envíale el correo de aviso.`)}
@@ -4015,7 +4052,8 @@ function bell(){
   const m30=ROLE==="consulta"?[]:moraRows(30);
   const bd=document.getElementById("bDot");bd.hidden=!mora.length&&!nv.length&&!m30.length;bd.classList.toggle("or",m30.length>0);
   const h7=new Date(Date.now()-7*864e5).toISOString(),mv=ROLE==="admin"&&!GER?MOVS.filter(m=>(m.t||"")>=h7).slice().reverse():[];
-  document.getElementById("bellPop").innerHTML=(mv.length?`<h4>${mv.length} ${mv.length===1?"movimiento":"movimientos"} de traslados esta semana</h4><button type="button" data-movgo="1">Ver todos los movimientos<small>${esc(mv.slice(0,3).map(m=>m.txt).join(" · "))}</small></button>`:"")+(m30.length?`<h4 class="or">⚠ ${m30.length} ${m30.length===1?"cliente":"clientes"} con más de un mes de mora</h4><button type="button" data-rpgo="1" class="or">Ver reportes masivos y enviar avisos<small>${esc(m30.slice(0,3).map(r=>title(r.c.nombre)+" · "+r.dias+" días").join(" · "))}</small></button>`:"")+(nv.length?`<h4>${nv.length} ${nv.length===1?"separación nueva":"separaciones nuevas"} de vendedores</h4>`+nv.map(l=>`<button type="button" data-nv="${l.id}">Lote ${esc(l.n)} · ${esc(title(l.v.cliente))}<small>Vendedor: ${esc(title(l.v.asesor||"—"))} · ${ESTN[l.estado]}</small></button>`).join(""):"")
+  const rcp=ROLE==="admin"?RECUP:[];if(rcp.length)bd.hidden=false;
+  document.getElementById("bellPop").innerHTML=(rcp.length?`<h4 class="or">🔑 ${rcp.length} ${rcp.length===1?"persona necesita":"personas necesitan"} recuperar su contraseña</h4><button type="button" data-rcgo="1" class="or">Darle una contraseña temporal<small>${esc(rcp.slice(0,3).map(x=>x.nombre||x.correo).join(" · "))}</small></button>`:"")+(mv.length?`<h4>${mv.length} ${mv.length===1?"movimiento":"movimientos"} de traslados esta semana</h4><button type="button" data-movgo="1">Ver todos los movimientos<small>${esc(mv.slice(0,3).map(m=>m.txt).join(" · "))}</small></button>`:"")+(m30.length?`<h4 class="or">⚠ ${m30.length} ${m30.length===1?"cliente":"clientes"} con más de un mes de mora</h4><button type="button" data-rpgo="1" class="or">Ver reportes masivos y enviar avisos<small>${esc(m30.slice(0,3).map(r=>title(r.c.nombre)+" · "+r.dias+" días").join(" · "))}</small></button>`:"")+(nv.length?`<h4>${nv.length} ${nv.length===1?"separación nueva":"separaciones nuevas"} de vendedores</h4>`+nv.map(l=>`<button type="button" data-nv="${l.id}">Lote ${esc(l.n)} · ${esc(title(l.v.cliente))}<small>Vendedor: ${esc(title(l.v.asesor||"—"))} · ${ESTN[l.estado]}</small></button>`).join(""):"")
     +(ct.length?`<h4>${ct.length} contactos por WhatsApp esta semana</h4><button type="button" data-ct="1">Ver a quién le tocó cada uno<small>${esc(ct.slice(0,3).map(c=>"Lote "+c.lote+" → "+c.asesor).join(" · "))}</small></button>`:"")+`<h4>${mora.length?mora.length+" clientes con cuotas atrasadas":"No hay cuotas atrasadas"}</h4>`+mora.slice(0,8).map(c=>`<button type="button" data-k="${esc(c.key)}">${esc(title(c.nombre))} · ${c.lots.map(l=>"Lote "+l.n).join(", ")}<small>${fmt(c.atraso)} en atraso</small></button>`).join("")+(mora.length>8?`<button type="button" data-k="*">Ver todos</button>`:"");
 }
 function searchAll(q){
@@ -4040,7 +4078,7 @@ function shellEvents(){
   document.getElementById("bWho").addEventListener("click",fromFill);document.getElementById("fromSel").addEventListener("change",e=>{try{localStorage.setItem(KEY+"-from",e.target.value)}catch(_){}toast("Los correos se abrirán desde "+e.target.value+".")});
   pops.forEach(([b,p])=>document.getElementById(b).addEventListener("click",e=>{e.stopPropagation();const el=document.getElementById(p),o=el.hidden;pops.forEach(([,q])=>document.getElementById(q).hidden=true);el.hidden=!o}));
   document.addEventListener("click",e=>{if(!e.target.closest(".pop,.gsearch"))pops.forEach(([,q])=>document.getElementById(q).hidden=true);if(!e.target.closest(".gsearch"))gres.hidden=true});
-  document.getElementById("bellPop").addEventListener("click",e=>{if(e.target.closest("[data-movgo]")){document.getElementById("bellPop").hidden=true;setView("traslados");setTimeout(()=>{const m=document.getElementById("movPanel");if(m)m.scrollIntoView({behavior:"smooth",block:"start"})},80);return}if(e.target.closest("[data-rpgo]")){document.getElementById("bellPop").hidden=true;setView("reportes");return}const n=e.target.closest("button[data-nv],button[data-ct]");
+  document.getElementById("bellPop").addEventListener("click",e=>{if(e.target.closest("[data-rcgo]")){document.getElementById("bellPop").hidden=true;setView("usuarios");return}if(e.target.closest("[data-movgo]")){document.getElementById("bellPop").hidden=true;setView("traslados");setTimeout(()=>{const m=document.getElementById("movPanel");if(m)m.scrollIntoView({behavior:"smooth",block:"start"})},80);return}if(e.target.closest("[data-rpgo]")){document.getElementById("bellPop").hidden=true;setView("reportes");return}const n=e.target.closest("button[data-nv],button[data-ct]");
     if(n){document.getElementById("bellPop").hidden=true;if(n.dataset.ct){setView("config");cfTab("whatsapp");setTimeout(()=>document.getElementById("cfCont").scrollIntoView({behavior:"smooth",block:"start"}),80);return}
       const id=n.dataset.nv,v=DB.ventas[id];if(v){v.nuevo=false;save({v:[id]})}S.cli=null;go("cliente",id);return}
     const b=e.target.closest("button[data-k]");if(!b)return;document.getElementById("bellPop").hidden=true;
@@ -4358,10 +4396,10 @@ function rcClear(){
 function refresh(){rebuild();try{const rn=document.getElementById("rcNum");if(rn&&rn.dataset.auto!=="0"){const nx=nextRC();if(+rn.value<nx)rn.value=nx}}catch(e){}try{tReportes()}catch(e){console.error(e)}try{tAsig()}catch(e){}try{if(!S.waDraft)waEd()}catch(e){}try{pubSync()}catch(e){}try{tContactos()}catch(e){}try{rcList()}catch(e){console.error(e)}try{trFill();trList();trTplLoad()}catch(e){console.error(e)}try{tPend()}catch(e){console.error(e)}try{admin()}catch(e){console.error(e)}kpis();paintMap();card();tLotes();tRecaudo();comisiones();clientList();clientDetail();stamp();tUsers();dashboard();
   const sel=document.getElementById("rcLote"),cur=sel.value;
   sel.innerHTML=`<option value="">— Elige un lote —</option>`+LOTS.filter(l=>l.v).map(l=>`<option value="${l.id}">LOTE ${l.n}</option>`).join("");sel.value=cur;}
-const VIEWS=["inicio","plano","clientes","lotes","recaudo","comisiones","recibo","traslados","papelera","reportes","config"];
+const VIEWS=["inicio","plano","clientes","lotes","recaudo","comisiones","recibo","traslados","papelera","reportes","config","cuenta"];
 function setView(v){try{setView0(v)}catch(e){console.error(e);S.view=VIEWS.includes(v)?v:"inicio";show()}}
 let POPPING=false;
-function setView0(v){const prevV=S.view;if(v==="usuarios"){v="config";try{cfTab("acceso")}catch(e){}setTimeout(()=>{const u=document.getElementById("cfUsersSec");if(u)u.scrollIntoView({behavior:"smooth",block:"start"})},80)}if(ROLE!=="admin"&&["config","recaudo"].concat(VEND?[]:["comisiones"]).includes(v))v="inicio";if(ROLE==="consulta"&&["recibo","clientes","reportes"].includes(v))v="inicio";if(GER&&["recibo","reportes","config","traslados","papelera"].includes(v))v="inicio";if(ROLE!=="admin"&&(v==="traslados"||v==="papelera"))v="inicio";S.view=VIEWS.includes(v)?v:"inicio";if(S.view==="config"){cfgForm();setTimeout(()=>{try{admin()}catch(e){console.error(e)}},0)}try{if(!POPPING&&prevV!==S.view&&setView0.ready){try{history.pushState({v:S.view},"","#"+S.view)}catch(e1){history.pushState({v:S.view},"")}S.depth=(S.depth||0)+1}else{try{history.replaceState({v:S.view},"","#"+S.view)}catch(e2){history.replaceState({v:S.view},"")}}}catch(e){}
+function setView0(v){const prevV=S.view;if(v==="usuarios"){v="config";try{cfTab("acceso")}catch(e){}setTimeout(()=>{const u=document.getElementById("cfUsersSec");if(u)u.scrollIntoView({behavior:"smooth",block:"start"})},80)}if(ROLE!=="admin"&&["config","recaudo"].concat(VEND?[]:["comisiones"]).includes(v))v="inicio";if(ROLE==="consulta"&&["recibo","clientes","reportes"].includes(v))v="inicio";if(GER&&["recibo","reportes","config","traslados","papelera"].includes(v))v="inicio";if(ROLE!=="admin"&&(v==="traslados"||v==="papelera"))v="inicio";if(v==="cuenta"&&(!USER||!USER.uid||(typeof VISIT!=="undefined"&&VISIT)))v="inicio";S.view=VIEWS.includes(v)?v:"inicio";if(S.view==="config"){cfgForm();setTimeout(()=>{try{admin()}catch(e){console.error(e)}},0)}try{if(!POPPING&&prevV!==S.view&&setView0.ready){try{history.pushState({v:S.view},"","#"+S.view)}catch(e1){history.pushState({v:S.view},"")}S.depth=(S.depth||0)+1}else{try{history.replaceState({v:S.view},"","#"+S.view)}catch(e2){history.replaceState({v:S.view},"")}}}catch(e){}
   const bb=document.getElementById("bBack");if(bb)bb.hidden=!(S.depth>0);show()}
 function route(){let v="";try{v=(location.hash||"").slice(1)}catch(e){}if(VIEWS.includes(v)&&v!==S.view){POPPING=true;try{setView(v)}finally{POPPING=false}}}
 window.addEventListener("popstate",e=>{const v=e.state&&e.state.v;if(!v)return;S.depth=Math.max(0,(S.depth||0)-1);if(v!==S.view){POPPING=true;try{setView(v)}finally{POPPING=false}}const bb=document.getElementById("bBack");if(bb)bb.hidden=!(S.depth>0)});
